@@ -1,0 +1,19 @@
+# HTML・CSS・入口のJSは毎回確認して最新を使う(更新が反映されないのを防ぐ)
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/host
+  Cache-Control: no-cache
+/host.html
+  Cache-Control: no-cache
+/style.css
+  Cache-Control: no-cache
+/assets/app.js
+  Cache-Control: no-cache
+/assets/host.js
+  Cache-Control: no-cache
+/assets/fonts.css
+  Cache-Control: no-cache
+/members/*
+  Cache-Control: no-cache

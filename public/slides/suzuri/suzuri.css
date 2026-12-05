@@ -1,0 +1,55 @@
+/* SUZURI LT */
+.z-logo { margin: 40px 0 10px; font-family: system-ui, "Helvetica Neue", Arial, sans-serif; font-weight: 900; font-size: 260px; letter-spacing: 0.04em; line-height: 1; color: #fff; text-shadow: 0 10px 0 #000, 0 0 80px rgba(255, 255, 255, 0.25); }
+.z-logo small { font-size: 64px; letter-spacing: 0; color: #d9ccff; }
+.z-catch { margin: 30px 0 0; font-size: 84px; }
+.z-catch b { color: var(--yellow); }
+
+/* 三角に目のキャラ */
+.zeyes { position: absolute; width: 420px; height: 300px; background: #111; clip-path: polygon(0 100%, 100% 100%, 58% 0); display: flex; align-items: flex-end; justify-content: center; gap: 22px; padding-bottom: 60px; box-sizing: border-box; }
+.zeyes i { width: 70px; height: 92px; background: #fff; border-radius: 50%; position: relative; animation: zlook 3.2s ease-in-out infinite; }
+.zeyes i::after { content: ""; position: absolute; width: 32px; height: 46px; border-radius: 50%; background: #111; left: 50%; top: 24px; transform: translateX(-30%); animation: zpupil 3.2s ease-in-out infinite; }
+@keyframes zpupil { 0%, 40% { transform: translateX(-30%); } 50%, 90% { transform: translateX(-80%) translateY(-6px); } }
+@keyframes zlook { 0%, 46%, 50%, 100% { transform: scaleY(1); } 48% { transform: scaleY(0.1); } }
+.z-peek { right: 90px; bottom: -40px; transform: translateY(260px); transition: transform 1.2s var(--spring) 0.5s; }
+.slide.on .z-peek { transform: translateY(0); }
+.z-peek2 { right: auto; left: 70%; }
+
+.z-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.z-card { display: flex; align-items: center; gap: 30px; height: 300px; padding: 0 40px; color: #000; background: #fff; border: 4px solid #000; border-radius: 32px; box-shadow: 12px 12px 0 var(--pink), 12px 12px 0 4px #000; }
+.it.in .z-card { animation: actpop 0.9s var(--spring) both; }
+.z-n { flex: none; font-size: 150px; line-height: 1; font-weight: 400; }
+.z-t { margin: 0 0 12px; font-size: 52px; }
+.z-d { margin: 0; font-family: system-ui, "Hiragino Sans", sans-serif; font-weight: 800; font-size: 28px; color: #555; }
+
+.z-split { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+.z-text .big { font-size: 140px; margin-bottom: 30px; }
+.z-say { margin: 0 0 26px; font-size: 56px; line-height: 1.35; }
+.z-say b { color: var(--yellow); }
+.zp { justify-self: center; }
+.zp img { display: block; width: 820px; height: 640px; object-fit: cover; border: 10px solid #fff; border-radius: 24px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6); }
+.zp.tilt-r img { transform: rotate(3deg); }
+.zp.tilt-l img { transform: rotate(-3deg); }
+.zp.it { opacity: 0; transform: translateY(120px) scale(0.9); transition: opacity 0.6s var(--ease), transform 1s var(--spring); }
+.zp.it.in { opacity: 1; transform: none; }
+
+.z-teiji { display: flex; gap: 18px; margin: 10px 0 0; }
+.z-teiji span { display: grid; place-items: center; width: 130px; height: 130px; font-size: 80px; color: #fff; background: #1a1a1a; border: 4px solid #000; border-radius: 22px; box-shadow: 0 12px 0 #000, inset 0 -10px 0 rgba(255, 255, 255, 0.08); }
+.it.in .z-teiji span { animation: zkey 0.5s var(--spring) calc(var(--i) * 0.18s) both, zpress 2.4s ease-in-out calc(1s + var(--i) * 0.18s) infinite; }
+@keyframes zkey { from { opacity: 0; transform: translateY(-120px); } }
+@keyframes zpress { 0%, 80%, 100% { transform: none; box-shadow: 0 12px 0 #000; } 88% { transform: translateY(10px); box-shadow: 0 2px 0 #000; } }
+
+.z-url { margin: 10px 0 0; font-family: system-ui, sans-serif; font-weight: 900; font-size: 110px; color: #000; background: var(--yellow); align-self: flex-start; padding: 6px 40px; border: 5px solid #000; border-radius: 24px; box-shadow: 0 12px 0 #000; transform: rotate(-2deg); }
+.z-thanks { margin: 60px 0 0; font-size: 56px; }
+
+/* 字幕(自動読み上げ) */
+.caption { position: absolute; left: 50%; bottom: 46px; z-index: 30; width: 1640px; transform: translate(-50%, 30px); opacity: 0; transition: opacity 0.4s var(--ease), transform 0.6s var(--spring); pointer-events: none; }
+.caption.on { opacity: 1; transform: translate(-50%, 0); }
+.caption p { margin: 0; min-height: 1.4em; padding: 22px 40px; font-family: system-ui, "Hiragino Sans", sans-serif; font-weight: 900; font-size: 46px; line-height: 1.4; color: #fff; text-align: center; background: rgba(0, 0, 0, 0.78); border: 3px solid rgba(255, 255, 255, 0.7); border-radius: 22px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); }
+.stage .slide { padding-bottom: 200px; }
+.counter { z-index: 31; }
+.z-text .big { font-size: 112px; white-space: nowrap; }
+.z-card { padding: 0 32px; gap: 22px; }
+.z-n { font-size: 110px; }
+.z-t { font-size: 40px; white-space: nowrap; }
+.z-d { font-size: 25px; }
+.it:has(> .z-url) { align-self: flex-start; }
